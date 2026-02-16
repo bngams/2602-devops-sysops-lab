@@ -1,0 +1,30 @@
+concurrent = 1
+check_interval = 0
+connection_max_age = "15m0s"
+shutdown_timeout = 0
+
+[session_server]
+  session_timeout = 1800
+
+[[runners]]
+  name = ""
+  url = ""
+  id = 0
+  token = ""
+  token_obtained_at = 0001-01-01T00:00:00Z
+  token_expires_at = 0001-01-01T00:00:00Z
+  executor = "shell"
+
+[[runners]]
+  name = "First shell runner"
+  url = "http://gitlab.local"
+  id = 1
+  token = "glrt-MuDZB8MemysO3HUljGmCT286MQpwOjEKdDozCnU6MQ8.01.171bhi8ph"
+  token_obtained_at = 2026-02-16T14:59:54Z
+  token_expires_at = 0001-01-01T00:00:00Z
+  executor = "shell"
+  [runners.cache]
+    MaxUploadedArchiveSize = 0
+    [runners.cache.s3]
+    [runners.cache.gcs]
+    [runners.cache.azure]

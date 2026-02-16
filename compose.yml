@@ -13,3 +13,12 @@ services:
       - ./gitlab/logs:/var/log/gitlab
       - ./gitlab/data:/var/opt/gitlab
     shm_size: "1g"
+
+  gitlab-runner-shell:
+    image: gitlab/gitlab-runner:latest
+    container_name: gitlab-runner-shell
+    restart: always
+    depends_on:
+      - gitlab
+    volumes:
+      - ./gitlab-runner/shell-config.toml:/etc/gitlab-runner/config.toml
