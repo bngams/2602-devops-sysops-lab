@@ -1,0 +1,15 @@
+services:
+  gitlab:
+    image: gitlab/gitlab-ce:latest # of for lab
+    container_name: gitlab
+    restart: always
+    hostname: gitlab.local
+    ports:
+      - "8080:80"
+      - "8443:443"
+      - "2222:22"
+    volumes:
+      - ./gitlab/config:/etc/gitlab
+      - ./gitlab/logs:/var/log/gitlab
+      - ./gitlab/data:/var/opt/gitlab
+    shm_size: "1g"
