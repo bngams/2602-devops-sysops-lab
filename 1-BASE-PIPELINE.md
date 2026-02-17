@@ -99,6 +99,24 @@ Dans GitLab **Admin > CI/CD > Runners**, le runner `docker-runner` doit apparaî
 
 > **Note Docker socket :** Le compose monte `/var/run/docker.sock` dans le runner. Cela permet au runner de lancer des conteneurs Docker depuis l'intérieur du conteneur runner — nécessaire pour les jobs qui construisent des images Docker (étapes ultérieures). Pour ce premier TP (install npm + tests), ce n'est pas encore utilisé.
 
+### Etape 0.5 — Configurer la résolution réseau dans `docker-config.toml`
+
+Après l'enregistrement, éditer manuellement `gitlab-runner/docker-config.toml` et ajouter `network_mode` dans la section `[runners.docker]` :
+
+```toml
+[runners.docker]
+  # ...
+  network_mode = "devops-lab_default"
+```
+
+**Pourquoi ?** Chaque job s'exécute dans un **conteneur éphémère** créé par le runner. Par défaut ce conteneur n'est rattaché à aucun réseau Docker Compose, donc il ne peut pas résoudre `gitlab.local`. En le forçant sur `devops-lab_default`, il rejoint le réseau interne du lab où le DNS Docker connaît déjà `gitlab.local` comme alias du service `gitlab`.
+
+Redémarrer le runner pour appliquer :
+
+```bash
+docker compose restart gitlab-runner-docker
+```
+
 ---
 
 ## Etape 1 — Créer un nouveau projet GitLab
@@ -416,13 +434,37 @@ Ajouter un **nouveau stage** `audit` et un **nouveau job** dans votre pipeline p
 
 **Bonus :** Générer un rapport HTML avec `npm-audit-html` et le sauvegarder comme **artefact GitLab** (fichier téléchargeable depuis l'interface après le pipeline).
 
+`npm-audit-html` doit d'abord être installé (avec npm install ou npx pour une installation à la volée), puis on lui passe le résultat de `npm audit` via un pipe :
+
 ```bash
-npx npm-audit-html --output audit-report.html
+npm audit --json | npx npm-audit-html --output audit-report.html
 ```
 
 Ressource : [npm-audit-html](https://www.npmjs.com/package/npm-audit-html)
 
 > Les artefacts GitLab se déclarent avec la clé `artifacts` dans un job. Cela permet de conserver et télécharger les fichiers produits (rapports, binaires compilés, etc.) depuis l'interface GitLab après l'exécution du pipeline.
+
+> **Tip — `allow_failure: true`**
+>
+> `npm audit` retourne un **code de sortie non-zero** dès qu'il détecte des vulnérabilités, ce qui fait échouer le job et bloque le pipeline. Comme nos dépendances sont volontairement anciennes, cela arrivera systématiquement.
+>
+> Pour que le pipeline continue malgré les vulnérabilités détectées (et qu'on puisse quand même récupérer le rapport en artefact), ajouter `allow_failure: true` au job :
+>
+> ```yaml
+> audit-job:
+>   stage: audit
+>   tags:
+>     - docker
+>   script:
+>     - npm install npm-audit-html
+>     - npm audit --json | npm-audit-html --output audit-report.html
+>   allow_failure: true   # le pipeline reste vert même si des vulnérabilités sont trouvées
+>   artifacts:
+>     paths:
+>       - audit-report.html
+> ```
+>
+> Le job apparaîtra avec un statut **orange** (warning) dans GitLab au lieu de rouge (erreur bloquante) — signalant qu'il y a des vulnérabilités à traiter, sans empêcher le déploiement.
 
 ---
 
