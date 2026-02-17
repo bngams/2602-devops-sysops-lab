@@ -117,6 +117,8 @@ Dans l'interface GitLab :
 
 ## Etape 1 — Cloner le projet en local
 
+/!\ cloner dans un nouveau dossier et pas dans le dossier devops-lab
+
 ### Qu'est-ce que `git clone` ?
 
 `git clone` télécharge une copie complète du dépôt GitLab sur votre machine. Vous travaillez ensuite localement, puis vous renvoyez vos modifications vers GitLab.
