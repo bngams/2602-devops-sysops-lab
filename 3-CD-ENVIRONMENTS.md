@@ -243,20 +243,20 @@ resource "aws_instance" "web" {
   # user_data : script shell exécuté automatiquement au premier démarrage de l'EC2.
   # C'est ici qu'on installe Apache et qu'on déploie index.html — sans se connecter en SSH.
   user_data = <<-EOF
-    #!/bin/bash
-    yum update -y
-    yum install -y httpd
-    systemctl enable httpd
-    systemctl start httpd
+#!/bin/bash
+yum update -y
+yum install -y httpd
+systemctl enable httpd
+systemctl start httpd
 
-    # Déployer index.html dans le dossier web d'Apache
-    cat > /var/www/html/index.html << 'HTMLEOF'
+# Déployer index.html dans le dossier web d'Apache
+cat > /var/www/html/index.html << 'HTMLEOF'
 ${file("${path.module}/../../index.html")}
 HTMLEOF
 
-    # Remplacer le placeholder de branche par le vrai nom d'environnement
-    sed -i 's/%%CI_COMMIT_REF_NAME%%/${var.env_name}/g' /var/www/html/index.html
-  EOF
+# Remplacer le placeholder de branche par le vrai nom d'environnement
+sed -i 's/%%CI_COMMIT_REF_NAME%%/${var.env_name}/g' /var/www/html/index.html
+EOF
 
   tags = {
     Name        = "devops-lab-${var.env_name}"
@@ -312,7 +312,7 @@ Créer `ops/terraform/terraform.tfvars` :
 aws_region   = "eu-west-3"
 aws_key_pair = "devops-lab-key"   # nom de votre key pair dans AWS
 env_name     = "local-test"
-instance_type = "t2.micro"
+instance_type = "t2.micro" # ou meme t2.nano
 ```
 
 > **Ce fichier ne doit jamais être commité dans git** — il contient des informations spécifiques à votre environnement local (et potentiellement sensibles). On va l'ajouter au `.gitignore` immédiatement.

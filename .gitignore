@@ -1,3 +1,15 @@
 gitlab
 gitlab-runner/*.toml
 sonarqube
+
+secrets.auto.tfvars
+terraform.tfstate
+terraform.tfstate.backup
+.terraform/
+# Terraform — fichiers locaux à ne jamais commiter
+demo/ops/terraform/terraform.tfvars
+demo/ops/terraform/.terraform/
+demo/ops/terraform/.terraform.lock.hcl
+demo/ops/terraform/terraform.tfstate
+demo/ops/terraform/terraform.tfstate.backup
+demo/ops/terraform/tfplan
