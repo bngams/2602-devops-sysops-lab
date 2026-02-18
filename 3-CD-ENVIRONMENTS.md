@@ -141,6 +141,20 @@ variable "instance_type" {
 }
 ```
 
+on peut aussi ajouter les variables de connexion AWS 
+
+```
+variable "aws_access_key" {
+    description = "The AWS access key."
+    type        = string
+}
+
+variable "aws_secret_key" {
+    description = "The AWS secret access key."
+    type        = string
+}
+```
+
 ---
 
 ### `main.tf` — Ressources AWS
