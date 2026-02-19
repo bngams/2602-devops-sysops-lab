@@ -2,6 +2,8 @@
 
 Suite de [5-K8S-INTRO.md](5-K8S-INTRO.md) — on sait déployer des ressources Kubernetes à la main avec `kubectl apply`. On va maintenant introduire une approche radicalement différente : le **GitOps** avec ArgoCD.
 
+> **Tutoriel de référence :** ce TP s'appuie sur le tutoriel officiel RedHat — [ArgoCD Tutorial: Getting Started](https://redhat-scholars.github.io/argocd-tutorial/argocd-tutorial/02-getting_started.html).
+
 > **Prérequis :** minikube démarré, ingress addon actif (vérification à l'étape 1).
 
 ---
