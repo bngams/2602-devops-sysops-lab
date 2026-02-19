@@ -1,0 +1,15 @@
+# header  
+apiVersion: v1
+kind: Service
+# metadata / conf content
+metadata:
+  name: whoami
+  namespace: whoami
+# spec / conf content
+spec:
+  selector:
+    app.kubernetes.io/name: whoami
+  ports:
+  - port: 80
+    targetPort: 80
+  type: ClusterIP

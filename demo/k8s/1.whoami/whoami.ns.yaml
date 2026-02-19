@@ -1,0 +1,7 @@
+# entete / header
+apiVersion: v1
+kind: Namespace
+
+# metadata / conf content
+metadata:
+  name: whoami

@@ -1,0 +1,23 @@
+# entete / header
+apiVersion: v1
+kind: Pod
+# metadata
+metadata:
+  name: whoami # pod name
+  namespace: whoami # namespace reference
+  labels:
+    app.kubernetes.io/name: whoami # label / tag for app name
+# spec / conf content
+spec:
+  containers:
+  - name: whoami
+    image: traefik/whoami # image reference
+    resources:
+      limits:
+        memory: "128Mi"
+        cpu: "500m"
+      requests:
+        memory: "64Mi"
+        cpu: "250m"
+    ports:
+      - containerPort: 80 # container port
