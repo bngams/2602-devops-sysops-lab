@@ -456,7 +456,7 @@ Ressource : [npm-audit-html](https://www.npmjs.com/package/npm-audit-html)
 >   tags:
 >     - docker
 >   script:
->     - npm install npm-audit-html
+>     - npm install -g npm-audit-html
 >     - npm audit --json | npm-audit-html --output audit-report.html
 >   allow_failure: true   # le pipeline reste vert même si des vulnérabilités sont trouvées
 >   artifacts:
