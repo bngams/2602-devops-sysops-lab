@@ -10,10 +10,10 @@ Suite de [2-SAST.md](2-SAST.md) — le pipeline sait maintenant construire, test
 
 À la fin de ce TP, chaque **branche de fonctionnalité** disposera de son propre environnement de test sur AWS, créé automatiquement et détruit dès que la branche est fusionnée.
 
-```
-Nouvelle branche  →  push  →  MR ouverte  →  pipeline  →  URL live dans GitLab
-Modification      →  push  →  pipeline se relance        →  URL mise à jour
-MR mergée/fermée →                                       →  destroy automatique
+```text
+Nouvelle branche  =>  push  =>  MR ouverte  =>  pipeline  =>  URL live dans GitLab
+Modification      =>  push  =>  pipeline se relance       =>  URL mise a jour
+MR mergee/fermee  =>                                      =>  destroy automatique
 ```
 
 ```mermaid
@@ -94,7 +94,7 @@ Avant de toucher au pipeline GitLab, on va **écrire et tester la configuration 
 
 Créer un dossier `ops/terraform/` à la racine du projet :
 
-```
+```text
 votre-projet/
 ├── index.html
 ├── operations.js
@@ -145,7 +145,7 @@ variable "instance_type" {
 
 on peut aussi ajouter les variables de connexion AWS 
 
-```
+```text
 variable "aws_access_key" {
     description = "The AWS access key."
     type        = string
@@ -323,7 +323,7 @@ instance_type = "t2.micro" # ou meme t2.nano
 
 Ouvrir le `.gitignore` du projet et ajouter :
 
-```
+```text
 # Terraform — fichiers locaux à ne jamais commiter
 ops/terraform/terraform.tfvars
 ops/terraform/.terraform/
@@ -340,7 +340,7 @@ ops/terraform/tfplan
 
 En local, on utilise `terraform.tfvars`. Dans le pipeline GitLab, ce fichier n'existera pas — mais Terraform a une autre convention : il lit automatiquement toutes les variables d'environnement préfixées `TF_VAR_`. On configurera ça à la phase suivante.
 
-```
+```text
 Local   →  terraform.tfvars        (fichier, jamais commité)
 Pipeline →  TF_VAR_aws_key_pair=…  (variable d'env GitLab CI)
 ```
@@ -388,7 +388,7 @@ terraform plan
 Terraform lit `main.tf`, interroge AWS (avec vos credentials), et affiche **ce qu'il va créer** — sans rien modifier. C'est la commande à utiliser pour vérifier une configuration avant d'appliquer.
 
 On doit voir quelque chose comme :
-```
+```text
 Plan: 3 to add, 0 to change, 0 to destroy.
 ```
 *(Security Group + EC2 + Elastic IP)*
@@ -403,13 +403,13 @@ terraform apply
 
 Terraform affiche le plan et demande confirmation :
 
-```
+```text
 Do you want to perform these actions? (yes/no)
 ```
 
 Taper `yes`. Terraform crée les ressources AWS. À la fin :
 
-```
+```text
 Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
 
 Outputs:
@@ -441,7 +441,7 @@ En local ça fonctionne bien — le fichier est là, persistant, sur votre machi
 
 Pour que le job `terraform-deploy` et le job `terraform-destroy` partagent le même état, il faut stocker le `tfstate` dans un endroit persistant : un **bucket S3**.
 
-```
+```text
 Job "terraform apply"   →  lit + écrit tfstate  →  S3 bucket
 Job "terraform destroy" →  lit tfstate          →  S3 bucket
 ```
@@ -492,7 +492,7 @@ terraform init -migrate-state
 
 Terraform détecte que le backend a changé et propose de copier le `tfstate` local vers S3 :
 
-```
+```text
 Do you want to copy existing state to the new backend? (yes/no)
 ```
 
@@ -548,7 +548,7 @@ Construire et déboguer un pipeline de déploiement directement via des Merge Re
 
 **L'astuce :** on commence par deux jobs **déclenchés manuellement** (`when: manual`), sans condition de MR. On peut les lancer à la demande depuis l'interface GitLab, autant de fois que nécessaire, jusqu'à ce que tout fonctionne.
 
-```
+```text
 push sur n'importe quelle branche  →  pipeline avec jobs manuels disponibles
                                        ↓
                               [▶ terraform-deploy]   (clic pour déployer)
@@ -676,7 +676,7 @@ Dans GitLab : **CI/CD > Pipelines** → bouton **Run pipeline** en haut à droit
 
 Après le job `terraform-deploy`, dans les logs du job GitLab, on doit voir quelque chose comme :
 
-```
+```text
 Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
 
 Outputs:
@@ -701,7 +701,7 @@ Jusqu'ici, on a toujours travaillé directement sur la branche `main`. En équip
 
 Le workflow standard est :
 
-```
+```text
 main (branche stable)
   │
   ├─── feature/ma-fonctionnalite  ← votre branche de travail
@@ -727,7 +727,7 @@ GitLab peut **détecter l'ouverture d'une MR** et déclencher des jobs spécifiq
 - **À chaque push sur la branche** → le pipeline se relance → l'environnement est mis à jour
 - **À la fermeture/fusion de la MR** → `terraform destroy` → l'environnement est supprimé
 
-```
+```text
 Ouvrir MR    →  pipeline "MR"  →  terraform apply   →  URL dans GitLab
 Push commit  →  pipeline "MR"  →  terraform apply   →  environnement mis à jour
 Merger MR    →  pipeline "MR"  →  terraform destroy →  ressources supprimées
@@ -926,7 +926,7 @@ Le job `terraform-deploy` démarre automatiquement. Suivre sa progression dans l
 
 À la fin du job, dans la section **Deployments** de la MR (ou dans **Deployments > Environments** du projet) :
 
-```
+```text
 review/feature-update-ui    🟢 Active    [View deployment ↗]
 ```
 
@@ -960,7 +960,7 @@ Une fois satisfait du résultat :
 
 ## Recap — Ce qu'on a mis en place
 
-```
+```text
 Commit sur feature/*
   │
   └── MR ouverte

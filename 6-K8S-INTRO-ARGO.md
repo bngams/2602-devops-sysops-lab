@@ -14,7 +14,7 @@ Suite de [5-K8S-INTRO.md](5-K8S-INTRO.md) — on sait déployer des ressources K
 
 Jusqu'ici, le workflow ressemble à ceci :
 
-```
+```text
 Modifier un manifest YAML  →  kubectl apply  →  cluster mis à jour
 ```
 
@@ -105,7 +105,7 @@ watch kubectl get pods -n argocd
 
 On doit voir 7 pods en état `Running` :
 
-```
+```text
 NAME                                               READY   STATUS
 argocd-application-controller-0                    1/1     Running
 argocd-applicationset-controller-xxx               1/1     Running

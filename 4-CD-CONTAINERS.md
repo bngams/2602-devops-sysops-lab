@@ -6,7 +6,7 @@ Suite de [3-CD-ENVIRONMENTS.md](3-CD-ENVIRONMENTS.md) (et éventuellement [3.5-C
 
 ## Objectif final
 
-```
+```text
 Commit  →  build image Docker  →  push registry  →  deploy conteneur  →  URL live
 ```
 
@@ -22,7 +22,7 @@ Avant de toucher au code, il faut clarifier deux termes souvent confondus.
 
 L'artefact (ici : une image Docker) est **automatiquement buildé, testé et prêt à être déployé** après chaque commit. Mais le déploiement en production nécessite une **validation humaine** — un clic, une approbation.
 
-```
+```text
 commit → build → test → image prête → [intervention humaine] → deploy
 ```
 
@@ -30,7 +30,7 @@ commit → build → test → image prête → [intervention humaine] → deploy
 
 Tout est automatique, de bout en bout. Chaque commit validé par les tests est **déployé automatiquement**, sans intervention humaine.
 
-```
+```text
 commit → build → test → image prête → deploy automatique
 ```
 
@@ -99,7 +99,7 @@ docker build -t devops-lab:local .
 - **`.`** : le "contexte de build" — le dossier depuis lequel Docker copie les fichiers
 
 On doit voir :
-```
+```text
 Successfully built xxxxxxxx
 Successfully tagged devops-lab:local
 ```
@@ -129,7 +129,7 @@ Au `docker build`, Docker envoie **tout le dossier courant** au démon (le « co
 
 Créer un `.dockerignore` à la racine :
 
-```
+```text
 node_modules
 cypress
 .git
@@ -285,7 +285,7 @@ La GitLab Registry est pratique pour stocker les images, mais elle pose des prob
 - Puller depuis une registry externe (GitLab) implique des identifiants, de la latence réseau, et une dépendance à un service tiers
 - **ECR** (Elastic Container Registry) est natif AWS : même réseau, IAM roles, zéro latence, intégration native ECS
 
-```
+```text
 GitLab Registry  →  OK pour stocker / partager
 AWS ECR          →  Obligatoire pour déployer sur ECS (même réseau, IAM natif)
 ```
@@ -440,7 +440,7 @@ EOF
 
 **ECS** (Elastic Container Service) est le service AWS dédié à l'orchestration de conteneurs. **Fargate** est son mode d'exécution "serverless" : AWS gère les serveurs sous-jacents, on ne voit que les conteneurs.
 
-```
+```text
 Task Definition  =  "quelle image lancer, avec quels paramètres"
 ECS Service      =  "maintenir N tâches vivantes en permanence"
 ECS Cluster      =  "le groupe logique qui contient les services"

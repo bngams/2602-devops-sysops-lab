@@ -19,7 +19,7 @@ Un cluster Kubernetes qui tourne, c'est bien. Mais sans observabilité :
 
 ## La réponse : la stack PLG + Prometheus
 
-```
+```text
 Logs  ──► Promtail ──► Loki  ──► Grafana
                                     ▲
 Métriques ──► Prometheus ───────────┘
@@ -146,7 +146,7 @@ watch kubectl get pods -n obs
 On doit voir les pods `my-loki-*` et `my-loki-minio-*` en état `Running`.
 
 **URL interne de Loki** (utilisée par Promtail et Grafana) :
-```
+```text
 http://my-loki-gateway.obs.svc.cluster.local
 ```
 
@@ -300,7 +300,7 @@ kubectl get pods -n obs | grep prometheus
 ```
 
 **URL interne de Prometheus** :
-```
+```text
 http://my-prometheus-server.obs.svc.cluster.local
 ```
 

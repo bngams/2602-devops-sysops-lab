@@ -139,7 +139,7 @@ cp <chemin-demo>/demo/k8s/1.whoami/* k8s/
 
 Structure du projet :
 
-```
+```text
 votre-projet/
 └── k8s/
     ├── whoami.ns.yaml
@@ -188,7 +188,7 @@ curl http://$MINIKUBE_IP/whoami
 ```
 
 On doit voir la réponse caractéristique de `traefik/whoami` :
-```
+```text
 Hostname: whoami
 IP: 10.244.0.x
 RemoteAddr: ...
@@ -273,7 +273,7 @@ Jusqu'ici on a un **Pod nu** — une seule instance, non résiliente :
 
 Un Deployment ne gère pas directement les Pods — il crée et gère un **ReplicaSet**, qui lui gère les Pods. Cette hiérarchie existe pour permettre les rollbacks :
 
-```
+```text
 Deployment  →  ReplicaSet v2 (actuel, 3 pods)
             →  ReplicaSet v1 (ancien, 0 pods — conservé pour rollback)
 ```
@@ -441,7 +441,7 @@ kubectl rollout resume deployment/whoami -n whoami
 
 Un **Horizontal Pod Autoscaler** surveille les métriques d'un Deployment (CPU, mémoire, métriques custom) et **ajuste automatiquement le nombre de réplicas** en fonction de la charge.
 
-```
+```text
 charge ↑  →  HPA augmente replicas  →  plus de Pods  →  charge distribuée
 charge ↓  →  HPA réduit replicas    →  moins de Pods →  coûts réduits
 ```
@@ -533,7 +533,7 @@ kubectl delete pod load-generator -n whoami
 
 ## Recap — Structure finale du projet
 
-```
+```text
 k8s/
 ├── whoami.ns.yaml            ← Namespace (isolement)
 ├── whoami.deployment.yaml    ← Deployment (résilience, rolling update)

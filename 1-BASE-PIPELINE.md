@@ -80,7 +80,7 @@ docker exec -it gitlab-runner-docker gitlab-runner register
 
 Répondre aux questions interactives :
 
-```
+```text
 GitLab instance URL: http://gitlab        # URL interne du service gitlab dans Docker
 Registration token:  <coller le token>
 Runner description:  docker-runner
@@ -210,7 +210,7 @@ Le dossier `node_modules/` est l'endroit où npm télécharge tous les paquets. 
 
 Créer un fichier `.gitignore` à la racine avec ce contenu :
 
-```
+```text
 node_modules
 ```
 
@@ -470,7 +470,7 @@ Ressource : [npm-audit-html](https://www.npmjs.com/package/npm-audit-html)
 
 ## Recap — Structure finale du pipeline
 
-```
+```text
 stages: build → test → audit
 
 build-app       (stage: build)  → npm install

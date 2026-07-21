@@ -17,13 +17,13 @@
 ## Getting started
 
 Cloner en local
-```
+```text
 git clone ...
 ```
 
 Récupérer les mises à jour:
 
-```
+```text
 git pull
 ```
 
@@ -31,12 +31,12 @@ git pull
 
 Base config in ./compose.yml
 
-```
+```text
 docker compose up -d
 ```
 
 Pour récupérer le mdp gitlab 
-```
+```text
 docker exec -it gitlab grep 'Password:' /etc/gitlab/initial_root_password
 ```
 
@@ -46,19 +46,19 @@ Se connecter sur localhost:8080 avec le user "root" et le mdp récupéré.
 
 Start the first shell runner
 
-```
+```text
 docker compose up -d gitlab-runner-shell
 ``` 
 
 Register the runner on gitlab
 
-```
+```text
 docker exec -it gitlab-runner-shell bash
 ``` 
 
 in the bash terminal type the gitlab register  command  like
  
 
-```
+```text
 gitlab-runner register  --url http://gitlab.local  --token glrt-MuDZB8MemysO3HUljGmCT286MQpwOjEKdDozCnU6MQ8.01.171bhi8ph
 ```
