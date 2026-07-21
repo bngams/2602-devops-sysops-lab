@@ -1,6 +1,6 @@
 # Déploiement Continu (CD) — Conteneurisation et registries Docker
 
-Suite de [3-CD-ENVIRONMENTS.md](3-CD-ENVIRONMENTS.md) — on sait provisionner une infrastructure AWS avec Terraform et déployer un fichier statique via `user_data`. On va maintenant passer à l'étape suivante : **packager l'application dans une image Docker** et la déployer comme un conteneur.
+Suite de [3-CD-ENVIRONMENTS.md](3-CD-ENVIRONMENTS.md) (et éventuellement [3.5-CD-SSH-SERVER.md](3.5-CD-SSH-SERVER.md)) — on sait provisionner une infrastructure AWS avec Terraform et déployer un fichier statique via `user_data`. On va maintenant passer à l'étape suivante : **packager l'application dans une image Docker** et la déployer comme un conteneur.
 
 ---
 
@@ -123,9 +123,36 @@ docker stop devops-lab-test
 docker rm devops-lab-test
 ```
 
+### Ajouter un `.dockerignore`
+
+Au `docker build`, Docker envoie **tout le dossier courant** au démon (le « contexte de build »). Si vous avez fait le [TP bonus E2E](2.5-BONUS-E2E.md), votre projet contient un `node_modules/` de plusieurs dizaines de Mo — envoyé à chaque build alors que le Dockerfile ne copie qu'`index.html`.
+
+Créer un `.dockerignore` à la racine :
+
+```
+node_modules
+cypress
+.git
+*.md
+```
+
+> 💡 **Tester** — l'effet est spectaculaire avec le builder historique :
+> ```bash
+> DOCKER_BUILDKIT=0 docker build -t test .
+> ```
+> ```
+> Sending build context to Docker daemon  43.93MB     <- sans .dockerignore
+> Sending build context to Docker daemon  152.6kB     <- avec
+> ```
+>
+> ⚠️ **Nuance honnête** : avec **BuildKit** (le moteur par défaut depuis Docker 23), vous ne verrez presque pas de différence sur ce Dockerfile. BuildKit est plus malin — il analyse les `COPY` et ne transfère que les fichiers réellement nécessaires. Le `.dockerignore` reste néanmoins une bonne pratique :
+>
+> - il protège dès qu'un `COPY . .` traîne dans le Dockerfile (très courant — voir le multi-stage en fin de TP), et là le gain redevient énorme ;
+> - il **évite d'embarquer par accident** un `.git`, un `.env` ou des clés dans l'image — un incident de sécurité classique.
+
 ### Mettre à jour `.gitignore`
 
-Rien à ajouter — Docker ne génère pas de fichiers locaux à exclure. En revanche, versionner le Dockerfile :
+Rien à ajouter pour Docker — il ne génère pas de fichiers locaux à exclure. Versionner le Dockerfile et le `.dockerignore` :
 
 ```bash
 git add Dockerfile

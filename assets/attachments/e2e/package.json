@@ -2,10 +2,10 @@
   "name": "js-testing",
   "version": "1.0.0",
   "description": "",
-  "main": "src/index.js",
+  "main": "index.js",
   "scripts": {
-    "start": "node src/index.js",
-    "test": "mocha src/test.js",
+    "start": "node index.js",
+    "test": "mocha test.js",
     "e2e": "start-server-and-test start http://localhost:3000 \"cypress run\"",
     "e2e:open": "start-server-and-test start http://localhost:3000 \"cypress open\""
   },

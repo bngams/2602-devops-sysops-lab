@@ -7,7 +7,7 @@ const PORT = process.env.PORT || 3000;
 
 // Sert la page HTML (a la racine du projet, deployee telle quelle par les TP suivants)
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, '..', 'index.html'));
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 // Expose les fonctions testees au navigateur : le meme code que celui teste par mocha

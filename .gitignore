@@ -1,3 +1,11 @@
+# macOS
+.DS_Store
+
+# Node / tests E2E (TP 2.5)
+node_modules/
+cypress/videos/
+cypress/screenshots/
+
 gitlab
 gitlab-runner/*.toml
 sonarqube

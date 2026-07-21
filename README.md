@@ -8,6 +8,7 @@
 | [2-SAST.md](2-SAST.md) | Analyse de sécurité : Trivy, OSV-Scanner |
 | [2.5-BONUS-E2E.md](2.5-BONUS-E2E.md) | 🎁 *Bonus* — Tests End-to-End avec Cypress |
 | [3-CD-ENVIRONMENTS.md](3-CD-ENVIRONMENTS.md) | Déploiement continu : environnements à la demande sur AWS (Terraform) |
+| [3.5-CD-SSH-SERVER.md](3.5-CD-SSH-SERVER.md) | Déploiement sur un serveur existant via SSH (variables masquées/protégées) |
 | [4-CD-CONTAINERS.md](4-CD-CONTAINERS.md) | Conteneurisation : Docker, registry, déploiement de conteneurs |
 | [5-K8S-INTRO.md](5-K8S-INTRO.md) | Introduction à Kubernetes |
 | [6-K8S-INTRO-ARGO.md](6-K8S-INTRO-ARGO.md) | GitOps avec ArgoCD |
