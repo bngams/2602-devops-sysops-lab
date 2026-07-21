@@ -1,5 +1,17 @@
 # devops-lab
 
+## Les TP
+
+| TP | Sujet |
+|---|---|
+| [1-BASE-PIPELINE.md](1-BASE-PIPELINE.md) | Mise en place d'un pipeline CI/CD GitLab sur un projet JS |
+| [2-SAST.md](2-SAST.md) | Analyse de sécurité : Trivy, OSV-Scanner |
+| [2.5-BONUS-E2E.md](2.5-BONUS-E2E.md) | 🎁 *Bonus* — Tests End-to-End avec Cypress |
+| [3-CD-ENVIRONMENTS.md](3-CD-ENVIRONMENTS.md) | Déploiement continu : environnements à la demande sur AWS (Terraform) |
+| [4-CD-CONTAINERS.md](4-CD-CONTAINERS.md) | Conteneurisation : Docker, registry, déploiement de conteneurs |
+| [5-K8S-INTRO.md](5-K8S-INTRO.md) | Introduction à Kubernetes |
+| [6-K8S-INTRO-ARGO.md](6-K8S-INTRO-ARGO.md) | GitOps avec ArgoCD |
+| [7-K8S-INTRO-OBS.md](7-K8S-INTRO-OBS.md) | Observabilité : Loki, Promtail, Prometheus, Grafana |
 
 ## Getting started
 

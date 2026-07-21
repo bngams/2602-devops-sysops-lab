@@ -2,6 +2,8 @@
 
 Suite de [2-SAST.md](2-SAST.md) — le pipeline sait maintenant construire, tester et auditer l'application. On va maintenant **la déployer automatiquement** sur une infrastructure cloud réelle.
 
+> 💡 **TP bonus disponible** : [2.5-BONUS-E2E.md](2.5-BONUS-E2E.md) ajoute des tests End-to-End avec Cypress avant cette étape. Il est **optionnel** — ce TP fonctionne que vous l'ayez fait ou non (`index.html` reste à la racine dans les deux cas).
+
 ---
 
 ## Objectif final
@@ -95,8 +97,8 @@ Créer un dossier `ops/terraform/` à la racine du projet :
 ```
 votre-projet/
 ├── index.html
-├── operations.js
-├── test.js
+├── operations.js           (ou src/operations.js si vous avez fait le TP bonus E2E)
+├── test.js                 (ou src/test.js)
 ├── .gitlab-ci.yml
 └── ops/
     └── terraform/

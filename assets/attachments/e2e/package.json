@@ -1,0 +1,23 @@
+{
+  "name": "js-testing",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "mocha src/test.js",
+    "e2e": "start-server-and-test start http://localhost:3000 \"cypress run\"",
+    "e2e:open": "start-server-and-test start http://localhost:3000 \"cypress open\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "cypress": "^15.18.1",
+    "mocha": "^11.7.6",
+    "start-server-and-test": "^3.0.11"
+  }
+}
